@@ -1,0 +1,184 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 255 255 255;
+    --foreground: 16 70 111;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body text-body leading-relaxed;
+  }
+
+  /* Focus styles for accessibility */
+  *:focus-visible {
+    @apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-white;
+  }
+
+  /* Skip link for accessibility */
+  .skip-link {
+    @apply absolute -top-10 left-4 z-50 bg-primary px-4 py-2 text-white rounded-md transition-all;
+  }
+  .skip-link:focus {
+    @apply top-4;
+  }
+}
+
+@layer components {
+  /* Button variants */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 font-button rounded-md transition-all duration-fast ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none;
+  }
+
+  .btn-primary {
+    @apply btn bg-primary text-primary-foreground hover:bg-primary/90 active:bg-primary h-12 px-6 text-button;
+  }
+
+  .btn-secondary {
+    @apply btn bg-secondary text-secondary-foreground hover:bg-secondary/90 active:bg-secondary h-12 px-6 text-button;
+  }
+
+  .btn-accent {
+    @apply btn bg-accent text-accent-foreground hover:bg-accent/90 active:bg-accent h-12 px-6 text-button;
+  }
+
+  .btn-outline {
+    @apply btn border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground active:bg-primary/90 h-12 px-6 text-button;
+  }
+
+  .btn-ghost {
+    @apply btn text-primary hover:bg-primary/10 active:bg-primary/15 h-12 px-6 text-button;
+  }
+
+  .btn-sm {
+    @apply h-10 px-4 text-button-sm;
+  }
+
+  .btn-lg {
+    @apply h-14 px-8 text-button;
+  }
+
+  /* Card component */
+  .card {
+    @apply bg-card text-card-foreground rounded-xl shadow-card transition-all duration-200 ease-out hover:shadow-card-hover;
+  }
+
+  .card-interactive {
+    @apply card cursor-pointer active:scale-[0.98];
+  }
+
+  /* Form elements */
+  .input {
+    @apply w-full h-12 px-4 rounded-md border border-border bg-white text-foreground placeholder:text-muted-foreground transition-all duration-fast focus:border-ring focus:ring-2 focus:ring-ring/20 focus:outline-none disabled:bg-muted disabled:cursor-not-allowed;
+  }
+
+  .label {
+    @apply block text-body-sm font-medium text-foreground mb-2;
+  }
+
+  .textarea {
+    @apply w-full px-4 py-3 rounded-md border border-border bg-white text-foreground placeholder:text-muted-foreground transition-all duration-fast focus:border-ring focus:ring-2 focus:ring-ring/20 focus:outline-none disabled:bg-muted disabled:cursor-not-allowed resize-y min-h-[120px];
+  }
+
+  /* Section container */
+  .section {
+    @apply py-16 md:py-24 lg:py-32 px-4 md:px-6 lg:px-8;
+  }
+
+  .container {
+    @apply max-w-7xl mx-auto;
+  }
+
+  /* Heading styles */
+  .heading-1 {
+    @apply font-heading text-display-lg text-primary;
+  }
+
+  .heading-2 {
+    @apply font-heading text-heading-xl text-primary;
+  }
+
+  .heading-3 {
+    @apply font-heading text-heading-lg text-primary;
+  }
+
+  .heading-4 {
+    @apply font-heading text-heading-md text-primary;
+  }
+
+  /* Text styles */
+  .text-lead {
+    @apply text-body-lg text-muted-foreground;
+  }
+
+  .text-body {
+    @apply text-base text-foreground;
+  }
+
+  .text-small {
+    @apply text-body-sm text-muted-foreground;
+  }
+
+  /* Badge */
+  .badge {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-caption font-medium;
+  }
+
+  .badge-primary {
+    @apply badge bg-primary/10 text-primary;
+  }
+
+  .badge-secondary {
+    @apply badge bg-secondary/10 text-secondary;
+  }
+
+  .badge-accent {
+    @apply badge bg-accent/10 text-accent;
+  }
+}
+
+@layer utilities {
+  /* RTL support for Arabic */
+  .rtl {
+    direction: rtl;
+  }
+
+  .ltr {
+    direction: ltr;
+  }
+
+  /* Animation delays */
+  .delay-100 { animation-delay: 100ms; }
+  .delay-200 { animation-delay: 200ms; }
+  .delay-300 { animation-delay: 300ms; }
+  .delay-400 { animation-delay: 400ms; }
+  .delay-500 { animation-delay: 500ms; }
+
+  /* Text gradient */
+  .text-gradient {
+    @apply bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent;
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    @apply w-2 h-2;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-muted;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-secondary/30 rounded-full hover:bg-secondary/50;
+  }
+}

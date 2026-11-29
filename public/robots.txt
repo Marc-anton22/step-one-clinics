@@ -1,0 +1,11 @@
+# STEP ONE CLINICS - robots.txt
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://steponeclinics.com/sitemap.xml
+
+# Disallow private/admin areas
+Disallow: /api/
+Disallow: /_next/
+Disallow: /*.json$

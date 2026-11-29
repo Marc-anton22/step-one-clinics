@@ -1,0 +1,6 @@
+export { Hero } from './Hero'
+export { About } from './About'
+export { Services } from './Services'
+export { WhyChooseUs } from './WhyChooseUs'
+export { Team } from './Team'
+export { Contact } from './Contact'
