@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
 import { getSession, canBookService } from '@/lib/auth'
 
+export const dynamic = 'force-dynamic'
+
 const DOCTOR_LABELS: Record<string, string> = {
   'george-samir': 'Dr. George Samir',
   'david-waleed': 'Dr. David Waleed',
