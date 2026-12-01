@@ -1,0 +1,204 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model User {
+  id            String    @id @default(cuid())
+  email         String    @unique
+  passwordHash  String?
+  name          String
+  phone         String?
+  role          String    @default("PATIENT") // PATIENT, DOCTOR, ADMIN
+  avatar        String?
+  provider      String?   // "credentials", "google"
+  providerId    String?   // Google ID
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  // Relations
+  patientProfile    PatientProfile?
+  doctorProfile     DoctorProfile?
+  appointments      Appointment[]       @relation("PatientAppointments")
+  doctorAppointments Appointment[]      @relation("DoctorAppointments")
+  medicalRecords    MedicalRecord[]     @relation("PatientRecords")
+  doctorRecords     MedicalRecord[]     @relation("DoctorRecords")
+  nutritionRecords  NutritionRecord[]   @relation("PatientNutritionRecords")
+  doctorNutritionRecords NutritionRecord[] @relation("DoctorNutritionRecords")
+  recoveryRecords   RecoveryRecord[]    @relation("PatientRecoveryRecords")
+  doctorRecoveryRecords RecoveryRecord[] @relation("DoctorRecoveryRecords")
+  uploadedFiles     UploadedFile[]      @relation("UploadedByUser")
+
+  @@index([provider, providerId])
+}
+
+model PatientProfile {
+  id            String    @id @default(cuid())
+  userId        String    @unique
+  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  dateOfBirth   DateTime?
+  gender        String?
+  address       String?
+  emergencyContact String?
+  emergencyPhone String?
+  medicalHistory String?
+  notes         String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  // Relations
+  appointments    Appointment[]      @relation("PatientProfileAppointments")
+  medicalRecords  MedicalRecord[]    @relation("PatientProfileMedicalRecords")
+}
+
+model DoctorProfile {
+  id          String    @id @default(cuid())
+  userId      String    @unique
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  specialization String
+  licenseNumber String  @unique
+  bio         String?
+  yearsExperience Int?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  // Relations
+  appointments    Appointment[]      @relation("DoctorProfileAppointments")
+  medicalRecords  MedicalRecord[]    @relation("DoctorProfileMedicalRecords")
+}
+
+model Service {
+  id          String    @id @default(cuid())
+  name        String
+  nameAr      String
+  type        String    @unique // PT_CONSULTATION, PT_SESSION, NUTRITION_CONSULTATION, NUTRITION_FOLLOWUP, RECOVERY_SESSION
+  category    String    // PHYSIOTHERAPY, NUTRITION, RECOVERY
+  price       Int       // Price in EGP
+  duration    Int       // Duration in minutes
+  description String?
+  descriptionAr String?
+  requiresConsultation Boolean @default(false)
+  consultationType String?   // Which consultation is required
+  isActive    Boolean   @default(true)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  // Relations
+  appointments Appointment[]
+}
+
+model Appointment {
+  id          String    @id @default(cuid())
+  patientId   String
+  patient     User      @relation("PatientAppointments", fields: [patientId], references: [id], onDelete: Cascade)
+  doctorId    String
+  doctor      User      @relation("DoctorAppointments", fields: [doctorId], references: [id], onDelete: Cascade)
+  serviceId   String
+  service     Service   @relation(fields: [serviceId], references: [id], onDelete: Cascade)
+  preferredDate DateTime
+  preferredTime String
+  status      String    @default("PENDING") // PENDING, CONFIRMED, CANCELLED, COMPLETED
+  notes       String?
+  paymentStatus Boolean  @default(false)
+  paymentMethod String?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  // Relations
+  medicalRecords MedicalRecord[]
+  nutritionRecords NutritionRecord[]
+  recoveryRecords RecoveryRecord[]
+
+  // Patient profile relations
+  patientProfile    PatientProfile?    @relation("PatientProfileAppointments", fields: [patientId], references: [userId])
+  doctorProfile     DoctorProfile?     @relation("DoctorProfileAppointments", fields: [doctorId], references: [userId])
+}
+
+model MedicalRecord {
+  id            String    @id @default(cuid())
+  patientId     String
+  patient       User      @relation("PatientRecords", fields: [patientId], references: [id], onDelete: Cascade)
+  doctorId      String
+  doctor        User      @relation("DoctorRecords", fields: [doctorId], references: [id], onDelete: Cascade)
+  appointmentId String?
+  appointment   Appointment? @relation(fields: [appointmentId], references: [id], onDelete: SetNull)
+  serviceType   String    // PT_CONSULTATION, PT_SESSION, etc.
+  diagnosis     String?
+  treatmentPlan String?
+  notes         String?
+  pdfUrl        String?
+  pdfFileName   String?
+  isConsultationCompleted Boolean @default(false)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  // Relations
+  uploadedFiles UploadedFile[]
+
+  // Patient profile relations
+  patientProfile    PatientProfile?    @relation("PatientProfileMedicalRecords", fields: [patientId], references: [userId])
+  doctorProfile     DoctorProfile?     @relation("DoctorProfileMedicalRecords", fields: [doctorId], references: [userId])
+}
+
+model NutritionRecord {
+  id              String    @id @default(cuid())
+  patientId       String
+  patient         User      @relation("PatientNutritionRecords", fields: [patientId], references: [id], onDelete: Cascade)
+  doctorId        String
+  doctor          User      @relation("DoctorNutritionRecords", fields: [doctorId], references: [id], onDelete: Cascade)
+  appointmentId   String?
+  appointment     Appointment? @relation(fields: [appointmentId], references: [id], onDelete: SetNull)
+  consultationType String    // NUTRITION_CONSULTATION, NUTRITION_FOLLOWUP
+  height          Float?
+  weight          Float?
+  bmi             Float?
+  dietPlan        String?
+  notes           String?
+  pdfUrl          String?
+  pdfFileName     String?
+  isConsultationCompleted Boolean @default(false)
+  nextFollowupDate DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+}
+
+model RecoveryRecord {
+  id              String    @id @default(cuid())
+  patientId       String
+  patient         User      @relation("PatientRecoveryRecords", fields: [patientId], references: [id], onDelete: Cascade)
+  doctorId        String
+  doctor          User      @relation("DoctorRecoveryRecords", fields: [doctorId], references: [id], onDelete: Cascade)
+  appointmentId   String?
+  appointment     Appointment? @relation(fields: [appointmentId], references: [id], onDelete: SetNull)
+  sessionNumber   Int       @default(1)
+  notes           String?
+  pdfUrl          String?
+  pdfFileName     String?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+}
+
+model UploadedFile {
+  id          String    @id @default(cuid())
+  recordId    String?
+  record      MedicalRecord? @relation(fields: [recordId], references: [id], onDelete: Cascade)
+  uploadedById String
+  uploadedBy  User      @relation("UploadedByUser", fields: [uploadedById], references: [id], onDelete: Cascade)
+  fileName    String
+  fileUrl     String
+  fileType    String    // "pdf", "image", "document"
+  fileSize    Int
+  createdAt   DateTime  @default(now())
+}
+
+model ClinicSettings {
+  id          String    @id @default(cuid())
+  key         String    @unique
+  value       String
+  description String?
+  updatedAt   DateTime  @updatedAt
+}

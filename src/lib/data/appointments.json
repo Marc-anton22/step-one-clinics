@@ -1,0 +1,16 @@
+[
+  {
+    "firstName": "John",
+    "lastName": "Doe",
+    "email": "john@example.com",
+    "phone": "555-123-4567",
+    "doctor": "george-samir",
+    "preferredDate": "2025-12-01",
+    "preferredTime": "15:00",
+    "service": "physical-therapy",
+    "id": "apt_1795932783874_o4u3j98",
+    "status": "pending",
+    "createdAt": "2026-11-29T06:13:03.874Z",
+    "updatedAt": "2026-11-29T06:13:03.874Z"
+  }
+]

@@ -21,6 +21,7 @@ const services = [
     title: 'Physical Therapy & Rehabilitation',
     description: 'Comprehensive movement-based rehabilitation for injuries, post-surgical recovery, and chronic pain management.',
     features: ['Joint & muscle rehab', 'Post-surgical recovery', 'Chronic pain management', 'Strength training'],
+    price: 400,
     color: 'primary',
   },
   {
@@ -28,6 +29,7 @@ const services = [
     title: 'Neurological Physical Therapy',
     description: 'Specialized therapy for stroke, Parkinson\'s, balance disorders, and vestibular conditions.',
     features: ['Stroke recovery', 'Balance training', 'Gait retraining', 'Fall prevention'],
+    price: 500,
     color: 'secondary',
   },
   {
@@ -35,6 +37,7 @@ const services = [
     title: 'Sports Injury Recovery',
     description: 'Care for athletes of all levels — injury prevention, performance optimization, and return-to-sport.',
     features: ['Injury prevention', 'Return-to-sport testing', 'Performance enhancement', 'Concussion management'],
+    price: 500,
     color: 'accent',
   },
   {
@@ -42,6 +45,7 @@ const services = [
     title: 'Spine & Back Care',
     description: 'Evidence-based treatment for acute and chronic back pain, neck pain, sciatica, and spinal conditions.',
     features: ['Manual therapy', 'Core stabilization', 'Postural correction', 'Ergonomic assessment'],
+    price: 400,
     color: 'teal',
   },
   {
@@ -49,6 +53,7 @@ const services = [
     title: 'Pediatric Physical Therapy',
     description: 'Gentle, play-based therapy for children with developmental delays, torticollis, and gross motor challenges.',
     features: ['Developmental milestones', 'Torticollis treatment', 'Gross motor skills', 'Family education'],
+    price: 400,
     color: 'turquoise',
   },
   {
@@ -56,6 +61,7 @@ const services = [
     title: 'Work Injury & Ergonomics',
     description: 'Workers\' rehabilitation, functional capacity evaluations, and workplace ergonomic assessments.',
     features: ['Work conditioning', 'FCE testing', 'Ergonomic assessments', 'Return-to-work programs'],
+    price: 800,
     color: 'navy',
   },
 ]
@@ -115,6 +121,10 @@ export function Services() {
                     </li>
                   ))}
                 </ul>
+                <div className="flex items-center justify-between mb-6 pt-4 border-t border-gray-100">
+                  <span className="text-heading-md font-bold text-primary">{service.price} ج.م</span>
+                  <span className="text-body-sm text-muted-foreground">للجلسة</span>
+                </div>
                 <Button variant="outline" className="w-full" asChild>
                   <a href="#contact">Learn More →</a>
                 </Button>
